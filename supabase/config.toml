@@ -1,0 +1,4 @@
+project_id = "cvajizxljpwugjrivfqn"
+
+[functions.therapist-companion]
+verify_jwt = false
