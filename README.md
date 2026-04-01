@@ -1,73 +1,87 @@
-# Welcome to your Lovable project
+# NutrailVR — Immersive Therapeutic VR Platform
 
-## Project info
+> A browser-based, WebXR-ready virtual reality wellness platform delivering 19 evidence-based therapeutic environments for stress relief, pain management, and emotional well-being.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+---
 
-## How can I edit this code?
+## Table of Contents
 
-There are several ways of editing your application.
+1. [Problem Statement](#1-problem-statement)
+2. [What The Platform Does](#2-what-the-platform-does)
+3. [System Overview](#3-system-overview)
+4. [System Architecture](#4-system-architecture)
+5. [Code Structure & Reproducibility](#5-code-structure--reproducibility)
+6. [Core Logic Deep Dive](#6-core-logic-deep-dive)
+7. [Architecture Decisions](#7-architecture-decisions)
+8. [Performance Optimizations](#8-performance-optimizations)
+9. [Setup Instructions](#9-setup-instructions)
+10. [API Reference](#10-api-reference)
+11. [Known Limitations](#11-known-limitations)
+12. [What I'd Improve With More Time](#12-what-id-improve-with-more-time)
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 1. Problem Statement
 
-Changes made via Lovable will be committed automatically to this repo.
+Mental health and chronic pain affect hundreds of millions of people globally, yet access to effective, non-pharmacological interventions remains limited. Traditional therapy is expensive, geographically constrained, and often unavailable during acute episodes of anxiety, pain, or distress.
 
-**Use your preferred IDE**
+**Clinical research shows:**
+- Virtual Reality exposure to nature environments reduces cortisol by 12–16% (Shinrin-yoku studies)
+- VR-based distraction (SnowWorld) reduces perceived burn pain by up to 50% (Harborview Medical Center trials)
+- "Blue Mind" environments induce meditative alpha brain waves (Dr. Wallace J. Nichols)
+- Awe-inducing scenes (space, mountains) reduce ego-focus and rumination (UC Berkeley)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+**The gap:** These interventions exist in expensive clinical hardware. NutrailVR brings them to any browser — desktop, mobile, or VR headset — with zero installation.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+**Target users:**
+- Patients undergoing painful medical procedures
+- Individuals managing chronic stress, anxiety, or depression
+- Therapists seeking digital adjunct tools
+- Seniors experiencing loneliness or cognitive decline
+- Children and teens needing distraction or emotional regulation support
 
-Follow these steps:
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+---
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 2. What The Platform Does
 
-# Step 3: Install the necessary dependencies.
-npm i
+NutrailVR is a single-page application that renders immersive 360° panoramic environments inside a WebGL sphere, layered with therapeutic tools:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+### 19 Therapeutic Scenes
 
-**Edit a file directly in GitHub**
+Each scene is mapped to a clinical use case with evidence-based benefits:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Scene | Category | Best For | Evidence Base |
+|---|---|---|---|
+| 🌲 Forest Retreat | Stress Relief | Anxiety, work stress | Shinrin-yoku (forest bathing) research |
+| 🌊 Ocean Calm | Calming & Focus | Insomnia, ADHD | Blue Mind — Dr. Wallace J. Nichols |
+| ⛰️ Mountain Peak | Perspective & Clarity | Depression, life transitions | Awe research, UC Berkeley |
+| 🏖️ Kids Beach | Playful Distraction | Pediatric patients, procedures | Pediatric distraction therapy |
+| 🌿 Teen Meadow | Emotional Regulation | Teen anxiety, school stress | Adolescent mental health research |
+| 💧 Lake Serenity | Deep Relaxation | Burnout, sleep disorders | Progressive muscle relaxation studies |
+| 🌻 Garden Social | Memory & Connection | Seniors, dementia care | Horticultural & reminiscence therapy |
+| ❄️ SnowWorld | Pain Management | Burn care, chronic pain | SnowWorld clinical trials, Harborview |
+| 🐬 Ocean Exploration | Attention Absorption | Physical therapy, chronic pain | Aquatic therapy & color psychology |
+| 🚀 Space Journey | Awe & Transcendence | End-of-life care, severe anxiety | Overview Effect studies |
+| 🔥 Cozy Fireplace | Comfort & Security | PTSD, hypervigilance | Safety response research |
+| ⛈️ Thunderstorm | Emotional Release | Anger, emotional numbness | Cathartic exposure therapy |
+| 💦 Tropical Waterfall | Sensory Immersion | Sensory processing, grounding | Sensory integration therapy |
+| ☁️ Above the Clouds | Transcendence | Existential distress | Mindfulness altitude studies |
+| 🌅 Sunset Horizon | Hope & Renewal | Grief, hopelessness | Positive psychology research |
+| 🌸 Zen Garden | Mindfulness | OCD, rumination | Mindfulness-based stress reduction |
+| 🌧️ Rainy Window | Comfort & Nostalgia | Loneliness, homesickness | Comfort psychology |
+| 🌌 Stargazing | Cosmic Perspective | Existential anxiety | Awe-based interventions |
+| 🏜️ Desert Oasis | Resilience | Burnout, depletion | Resilience & restoration research |
 
-**Use GitHub Codespaces**
+### Core Feature Set
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- **360° Panoramic Rendering** — Equirectangular images mapped onto an inverted sphere using Three.js
+- **Ambient Audio System** — Scene-specific soundscapes with crossfading and multi-layer mixing
+- **Guided Breathing** — 4-phase box breathing (4s inhale → 4s hold → 6s exhale → 2s rest)
+- **Soundscape Mixer** — Layer up to 7 independent ambient sounds with individual volume control
+- **AI Therapist Companion** — Streaming chat powered by a Supabase Edge Function
+- **Session Analytics** — Pre/post stress and pain ratings with trend charts
+- **Pain Distraction Game** — Interactive snowball target game in the SnowWorld scene
+- **Animated Creatures** — Scene-specific 3D creatures (butterflies, fireflies, birds, fish, dragonflies)
+- **WebXR Support** — Enter immersive VR mode on compatible headsets (Meta Quest, PCVR)
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
