@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* VR Mental Health Experience - Design System
+   Immersive, calming, nature-inspired palette */
+
+@layer base {
+  :root {
+    /* Deep immersive dark theme for VR */
+    --background: 220 25% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 20% 8%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Forest greens and nature tones */
+    --primary: 165 60% 45%;
+    --primary-foreground: 220 25% 6%;
+
+    /* Soft ocean blues */
+    --secondary: 200 65% 35%;
+    --secondary-foreground: 210 40% 96%;
+
+    /* Muted earth tones */
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    /* Warm sunset accent */
+    --accent: 32 90% 55%;
+    --accent-foreground: 220 25% 6%;
+
+    /* Soft coral for alerts */
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 165 60% 45%;
+
+    --radius: 1rem;
+
+    /* Scene-specific colors */
+    --forest: 145 50% 35%;
+    --ocean: 195 70% 45%;
+    --mountain: 270 30% 50%;
+    --sunset: 25 85% 55%;
+
+    /* Glow effects */
+    --glow-primary: 165 60% 45%;
+    --glow-secondary: 200 65% 45%;
+    --glow-accent: 32 90% 60%;
+
+    /* Breathing guide colors */
+    --breathe-in: 165 60% 50%;
+    --breathe-hold: 200 65% 50%;
+    --breathe-out: 270 40% 50%;
+
+    /* Gradients as CSS variables */
+    --gradient-aurora: linear-gradient(
+      135deg,
+      hsl(165 60% 30%) 0%,
+      hsl(200 65% 35%) 50%,
+      hsl(270 40% 40%) 100%
+    );
+    --gradient-sunset: linear-gradient(
+      180deg,
+      hsl(32 90% 55%) 0%,
+      hsl(15 80% 45%) 50%,
+      hsl(270 40% 25%) 100%
+    );
+    --gradient-ocean: linear-gradient(
+      180deg,
+      hsl(200 70% 60%) 0%,
+      hsl(200 65% 35%) 50%,
+      hsl(220 50% 20%) 100%
+    );
+    --gradient-forest: linear-gradient(
+      180deg,
+      hsl(85 40% 50%) 0%,
+      hsl(145 50% 35%) 50%,
+      hsl(165 45% 20%) 100%
+    );
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 165 60% 45%;
+    --sidebar-primary-foreground: 220 25% 6%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 165 60% 45%;
+  }
+
+  .dark {
+    --background: 220 25% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 20% 8%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 165 60% 45%;
+    --primary-foreground: 220 25% 6%;
+
+    --secondary: 200 65% 35%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 32 90% 55%;
+    --accent-foreground: 220 25% 6%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 165 60% 45%;
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 165 60% 45%;
+    --sidebar-primary-foreground: 220 25% 6%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 165 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.4),
+                0 0 60px hsl(var(--glow-primary) / 0.2);
+  }
+
+  .glow-secondary {
+    box-shadow: 0 0 20px hsl(var(--glow-secondary) / 0.4),
+                0 0 60px hsl(var(--glow-secondary) / 0.2);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--glow-accent) / 0.4),
+                0 0 60px hsl(var(--glow-accent) / 0.2);
+  }
+
+  /* Text glow */
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5),
+                 0 0 30px hsl(var(--primary) / 0.3);
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: hsl(var(--background) / 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .glass-light {
+    background: hsl(var(--foreground) / 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--foreground) / 0.1);
+  }
+
+  /* Breathing animation */
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .animate-breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(1deg); }
+    75% { transform: translateY(-5px) rotate(-1deg); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Particle drift */
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translate(100px, -200px) rotate(180deg); opacity: 0; }
+  }
+
+  .animate-drift {
+    animation: drift 8s linear infinite;
+  }
+
+  /* Pulse glow */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 80px hsl(var(--primary) / 0.3); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  /* Shimmer effect */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--foreground) / 0) 0%,
+      hsl(var(--foreground) / 0.1) 50%,
+      hsl(var(--foreground) / 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Scene gradients */
+  .bg-gradient-aurora {
+    background: var(--gradient-aurora);
+  }
+
+  .bg-gradient-sunset {
+    background: var(--gradient-sunset);
+  }
+
+  .bg-gradient-ocean {
+    background: var(--gradient-ocean);
+  }
+
+  .bg-gradient-forest {
+    background: var(--gradient-forest);
+  }
+
+  /* Hide scrollbar but allow scrolling */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
